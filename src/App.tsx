@@ -1,3 +1,9 @@
+import Skills from "./components/sections/Skills";
+import Experience from "./components/sections/Experience";
+import Journey from "./components/sections/Journey";
+import About from "./components/sections/About";
+import Navigation from "./components/layout/Navigation";
+import SectionIndicator from "./components/layout/SectionIndicator";
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Line, PerspectiveCamera } from "@react-three/drei";
@@ -306,22 +312,7 @@ function App() {
 
   return (
     <div className="site">
-      <header className="navigation">
-        <a
-          className="brand"
-          href="#top"
-          aria-label="Back to top"
-        >
-          SC
-        </a>
-
-        <nav aria-label="Primary navigation">
-          <a href="#about">ABOUT</a>
-          <a href="#work">WORK</a>
-          <a href="#journey">JOURNEY</a>
-          <a href="#contact">CONTACT</a>
-        </nav>
-      </header>
+      <Navigation />
 
       <main id="top">
         <section
@@ -369,36 +360,53 @@ function App() {
           </div>
 
           <div
-            ref={heroMetaRef}
-            className="hero-footer"
+          ref={heroMetaRef}
+          className="hero-footer"
           >
-            <span>SCROLL TO EXPLORE</span>
-            <span>01 / 09</span>
+           <span>SCROLL TO EXPLORE</span>
           </div>
+
+           <SectionIndicator />
         </section>
 
-        <section
-          id="about"
-          className="placeholder-section"
-        >
-          <span>01</span>
-          <h2>ABOUT</h2>
-        </section>
+        <About />
+
+        <Journey />
+
+        <Experience />
+
+        <Skills />
 
         <section
           id="work"
           className="placeholder-section"
         >
-          <span>02</span>
+          <span>05</span>
           <h2>WORK</h2>
         </section>
 
         <section
-          id="journey"
+          id="achievements"
           className="placeholder-section"
         >
-          <span>03</span>
-          <h2>JOURNEY</h2>
+          <span>06</span>
+          <h2>ACHIEVEMENTS</h2>
+        </section>
+
+        <section
+          id="gallery"
+          className="placeholder-section"
+        >
+        <span>07</span>
+          <h2>GALLERY</h2>
+        </section>
+
+        <section
+          id="resume"
+          className="placeholder-section"
+        >
+          <span>08</span>
+          <h2>RESUME</h2>
         </section>
 
         <section
