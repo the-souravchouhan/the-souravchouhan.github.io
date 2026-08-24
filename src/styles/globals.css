@@ -11,6 +11,7 @@
   font-family: "DM Sans", sans-serif;
   color: var(--text);
   background: var(--bg);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -19,16 +20,22 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
   background: var(--bg);
 }
 
+html {
+  scroll-behavior: auto;
+}
+
 body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 a {
@@ -36,20 +43,15 @@ a {
   text-decoration: none;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
 .site {
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
 }
 
 .navigation {
   position: fixed;
-  z-index: 20;
+  z-index: 50;
   top: 0;
   left: 0;
 
@@ -60,7 +62,7 @@ a {
   align-items: center;
   justify-content: space-between;
 
-  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
 
   pointer-events: none;
 }
@@ -71,7 +73,7 @@ a {
 
 .brand {
   font-family: "DM Mono", monospace;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   letter-spacing: 0.08em;
 
   transition:
@@ -86,17 +88,18 @@ a {
 
 .navigation nav {
   display: flex;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  gap: clamp(1.1rem, 2.5vw, 2.5rem);
 
   font-family: "DM Mono", monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
 }
 
 .navigation nav a {
   position: relative;
-  color: rgba(243, 240, 232, 0.72);
-  transition: color 300ms ease;
+  color: rgba(243, 240, 232, 0.65);
+
+  transition: color 250ms ease;
 }
 
 .navigation nav a::after {
@@ -111,7 +114,7 @@ a {
 
   background: var(--accent);
 
-  transition: width 300ms ease;
+  transition: width 250ms ease;
 }
 
 .navigation nav a:hover {
@@ -124,6 +127,7 @@ a {
 
 .hero {
   position: relative;
+
   min-height: 100svh;
   height: 100svh;
 
@@ -138,73 +142,125 @@ a {
   isolation: isolate;
 }
 
-.hero::after {
+.hero-scene {
+  position: absolute;
+  z-index: -3;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.hero::before {
   content: "";
 
   position: absolute;
-  inset: 0;
+  z-index: -2;
 
-  z-index: -1;
+  inset: 0;
 
   background:
     radial-gradient(
-      circle at 70% 50%,
-      rgba(217, 164, 65, 0.07),
-      transparent 30%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(8, 8, 8, 0.95) 0%,
-      rgba(8, 8, 8, 0.55) 42%,
-      rgba(8, 8, 8, 0.15) 100%
+      circle at 72% 50%,
+      rgba(217, 164, 65, 0.08),
+      transparent 31%
     );
 
   pointer-events: none;
 }
 
-.hero-scene {
+.hero::after {
+  content: "";
+
   position: absolute;
-  z-index: -2;
+  z-index: -1;
 
   inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.96) 0%,
+      rgba(8, 8, 8, 0.72) 32%,
+      rgba(8, 8, 8, 0.18) 72%,
+      rgba(8, 8, 8, 0.4) 100%
+    );
 
   pointer-events: none;
 }
 
 .hero-content {
   position: relative;
-  z-index: 5;
+  z-index: 10;
 
-  width: min(760px, 70vw);
+  width: min(780px, 72vw);
+
+  isolation: isolate;
+}
+
+.hero-content::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  left: -2rem;
+  top: -2rem;
+
+  width: 75%;
+  height: 115%;
+
+  background: rgba(8, 8, 8, 0.2);
+
+  filter: blur(35px);
+
+  pointer-events: none;
 }
 
 .eyebrow {
   margin: 0 0 1.5rem;
 
   font-family: "DM Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  letter-spacing: 0.17em;
+
   color: var(--accent);
 }
 
-.hero h1 {
+.hero-name {
   margin: 0;
 
+  display: flex;
+  flex-direction: column;
+
   font-family: "Playfair Display", serif;
-  font-size: clamp(4.5rem, 11vw, 11rem);
+  font-size: clamp(4.7rem, 10.8vw, 11rem);
   font-weight: 500;
-  line-height: 0.82;
+
+  line-height: 0.8;
   letter-spacing: -0.065em;
+
+  color: var(--text);
 }
 
-.hero h1 span {
-  color: rgba(243, 240, 232, 0.92);
+.hero-name-line {
+  display: block;
+  position: relative;
+  width: max-content;
+
+  text-shadow:
+    0 3px 25px rgba(0, 0, 0, 0.85),
+    0 0 1px rgba(243, 240, 232, 0.8);
+}
+
+.hero-name-line:last-child {
+  color: #f3f0e8;
 }
 
 .descriptor {
-  margin: 2.2rem 0 2.5rem;
+  margin: 2.4rem 0 2.4rem;
 
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-size: clamp(0.88rem, 1.25vw, 1.05rem);
   color: var(--muted);
 }
 
@@ -213,13 +269,15 @@ a {
   align-items: center;
   gap: 1.4rem;
 
-  padding: 0.9rem 1.1rem;
+  padding: 0.9rem 1.15rem;
 
   border: 1px solid var(--border);
 
   font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: 0.63rem;
+  letter-spacing: 0.09em;
+
+  background: rgba(8, 8, 8, 0.28);
 
   transition:
     background 300ms ease,
@@ -229,21 +287,23 @@ a {
 
 .hero-button span:last-child {
   color: var(--accent);
+
   transition: transform 300ms ease;
 }
 
 .hero-button:hover {
   border-color: rgba(217, 164, 65, 0.45);
-  background: rgba(217, 164, 65, 0.05);
+  background: rgba(217, 164, 65, 0.06);
   transform: translateY(-3px);
 }
 
 .hero-button:hover span:last-child {
-  transform: translate(3px, 3px);
+  transform: translate(4px, 4px);
 }
 
 .hero-footer {
   position: absolute;
+  z-index: 10;
 
   left: clamp(1.25rem, 7vw, 7rem);
   right: clamp(1.25rem, 7vw, 7rem);
@@ -253,15 +313,18 @@ a {
   justify-content: space-between;
 
   font-family: "DM Mono", monospace;
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   letter-spacing: 0.1em;
-  color: rgba(243, 240, 232, 0.42);
+
+  color: rgba(243, 240, 232, 0.4);
 }
 
 .placeholder-section {
   min-height: 100vh;
 
-  padding: 10rem clamp(1.25rem, 7vw, 7rem);
+  padding:
+    10rem
+    clamp(1.25rem, 7vw, 7rem);
 
   background: var(--surface);
 
@@ -282,9 +345,34 @@ a {
   line-height: 0.9;
 }
 
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero {
+    padding-inline: 2rem;
+  }
+
+  .hero-content {
+    width: min(650px, 90vw);
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 8, 8, 0.92) 0%,
+        rgba(8, 8, 8, 0.62) 55%,
+        rgba(8, 8, 8, 0.35) 100%
+      );
+  }
+}
+
+/* MOBILE */
+
 @media (max-width: 768px) {
   .navigation {
-    height: 72px;
+    height: 70px;
+    padding-inline: 1.2rem;
   }
 
   .navigation nav {
@@ -292,51 +380,123 @@ a {
   }
 
   .hero {
+    min-height: 100svh;
+    height: 100svh;
+
+    align-items: center;
+
     padding:
-      6rem
-      1.25rem
-      4rem;
+      5rem
+      1.2rem
+      4.5rem;
   }
 
-  .hero-content {
-    width: 100%;
+  .hero-scene {
+    opacity: 0.62;
   }
 
-  .hero h1 {
-    font-size: clamp(4rem, 19vw, 7rem);
+  .hero::before {
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(217, 164, 65, 0.075),
+        transparent 42%
+      );
   }
 
   .hero::after {
     background:
-      radial-gradient(
-        circle at 70% 48%,
-        rgba(217, 164, 65, 0.08),
-        transparent 35%
-      ),
       linear-gradient(
         180deg,
-        rgba(8, 8, 8, 0.78),
-        rgba(8, 8, 8, 0.38)
+        rgba(8, 8, 8, 0.82) 0%,
+        rgba(8, 8, 8, 0.42) 43%,
+        rgba(8, 8, 8, 0.76) 100%
       );
   }
 
+  .hero-content {
+    width: 100%;
+    max-width: none;
+
+    margin-top: -2rem;
+  }
+
+  .hero-content::before {
+    left: -1rem;
+    top: -1rem;
+
+    width: 90%;
+    height: 110%;
+
+    background: rgba(8, 8, 8, 0.28);
+
+    filter: blur(28px);
+  }
+
+  .eyebrow {
+    margin-bottom: 1.2rem;
+    font-size: 0.61rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3.75rem, 17.5vw, 6.5rem);
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+  }
+
+  .descriptor {
+    margin-top: 1.8rem;
+    margin-bottom: 2rem;
+
+    font-size: 0.78rem;
+  }
+
+  .hero-button {
+    padding: 0.82rem 1rem;
+    font-size: 0.58rem;
+  }
+
   .hero-footer {
-    left: 1.25rem;
-    right: 1.25rem;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.35rem;
+
+    font-size: 0.48rem;
   }
 
   .placeholder-section {
     padding:
       7rem
-      1.25rem;
+      1.2rem;
   }
 }
 
+/* SMALL PHONES */
+
+@media (max-width: 390px) {
+  .hero-name {
+    font-size: 3.7rem;
+  }
+
+  .descriptor {
+    font-size: 0.7rem;
+  }
+
+  .hero-scene {
+    opacity: 0.55;
+  }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
