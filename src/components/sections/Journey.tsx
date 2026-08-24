@@ -6,37 +6,37 @@ const fallbackJourney = [
     year: "01",
     title: "EARLY CURIOSITY",
     description:
-      "An early interest in understanding how things work became a habit of experimenting, learning, and building.",
+      "An early curiosity about how things work led to experimentation, small electrical projects, and a habit of learning by doing.",
   },
   {
     year: "02",
     title: "COMMERCE",
     description:
-      "A commerce and foreign-trade education created a foundation in business, accounting, and practical commercial thinking.",
+      "A B.Com in Foreign Trade built a foundation in commerce, accounting, business, and practical commercial thinking.",
   },
   {
     year: "03",
     title: "PRACTICAL EXPERIENCE",
     description:
-      "Different working environments developed a practical understanding of accuracy, responsibility, communication, and operations.",
+      "Professional environments developed practical skills in accuracy, responsibility, communication, customer service, and operations.",
   },
   {
     year: "04",
     title: "TEACHING",
     description:
-      "Teaching accounting concepts strengthened the ability to simplify complex ideas and communicate clearly.",
+      "Teaching accounting concepts strengthened the ability to break down complex ideas and communicate them clearly to students.",
   },
   {
     year: "05",
     title: "OPERATIONS",
     description:
-      "Inventory and verification work developed a disciplined approach to data, accuracy, and large-scale operational tasks.",
+      "Inventory verification and auditing work developed discipline in data accuracy, systematic checking, and large-scale operational tasks.",
   },
   {
     year: "06",
     title: "FINANCE",
     description:
-      "The journey is now moving deeper into finance through an MBA focused on the field.",
+      "The journey is now moving deeper into finance through an MBA focused on the field, building on the experience gained along the way.",
   },
 ];
 

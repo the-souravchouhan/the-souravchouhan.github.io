@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const sections = [
+const navigationItems = [
   { id: "about", label: "ABOUT" },
   { id: "journey", label: "JOURNEY" },
   { id: "experience", label: "EXPERIENCE" },
@@ -17,72 +17,97 @@ export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const elements = sections
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
+    const sections = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter(
+        (section): section is HTMLElement =>
+          section !== null
+      );
+
+    if (!sections.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
           .sort(
             (a, b) =>
-              b.intersectionRatio - a.intersectionRatio,
+              b.intersectionRatio -
+              a.intersectionRatio
           );
 
-        if (visible[0]) {
-          setActiveSection(visible[0].target.id);
+        if (visibleSections.length > 0) {
+          setActiveSection(
+            visibleSections[0].target.id
+          );
         }
       },
       {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: [0.05, 0.2, 0.4, 0.6],
-      },
+        root: null,
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0, 0.15, 0.3, 0.5],
+      }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    sections.forEach((section) =>
+      observer.observe(section)
+    );
 
     return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
+    const section = document.getElementById(id);
+
+    if (!section) return;
+
+    setMenuOpen(false);
+
+    section.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
-
-    setMenuOpen(false);
   };
 
   return (
-    <>
-      <header className="navigation">
-        <a
-          className="brand"
-          href="#top"
+    <header className="site-navigation">
+      <div className="navigation-inner">
+        <button
+          type="button"
+          className="navigation-logo"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+          }
           aria-label="Back to top"
         >
           SC
-        </a>
+        </button>
 
         <nav
-          className="desktop-navigation"
-          aria-label="Primary navigation"
+          className={
+            menuOpen
+              ? "navigation-links open"
+              : "navigation-links"
+          }
+          aria-label="Main navigation"
         >
-          {sections.map((section) => (
+          {navigationItems.map((item) => (
             <button
-              key={section.id}
+              key={item.id}
               type="button"
               className={
-                activeSection === section.id
-                  ? "nav-link active"
-                  : "nav-link"
+                activeSection === item.id
+                  ? "navigation-link active"
+                  : "navigation-link"
               }
               onClick={() =>
-                scrollToSection(section.id)
+                scrollToSection(item.id)
               }
             >
-              {section.label}
+              {item.label}
             </button>
           ))}
         </nav>
@@ -91,8 +116,11 @@ export default function Navigation() {
           type="button"
           className={
             menuOpen
-              ? "mobile-menu-button open"
-              : "mobile-menu-button"
+              ? "navigation-toggle open"
+              : "navigation-toggle"
+          }
+          onClick={() =>
+            setMenuOpen((current) => !current)
           }
           aria-label={
             menuOpen
@@ -100,45 +128,11 @@ export default function Navigation() {
               : "Open navigation"
           }
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((value) => !value)}
         >
           <span />
           <span />
         </button>
-      </header>
-
-      <div
-        className={
-          menuOpen
-            ? "mobile-navigation open"
-            : "mobile-navigation"
-        }
-      >
-        <div className="mobile-navigation-inner">
-          <p>SECTIONS</p>
-
-          {sections.map((section, index) => (
-            <button
-              key={section.id}
-              type="button"
-              className={
-                activeSection === section.id
-                  ? "mobile-nav-link active"
-                  : "mobile-nav-link"
-              }
-              onClick={() =>
-                scrollToSection(section.id)
-              }
-            >
-              <span>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              {section.label}
-            </button>
-          ))}
-        </div>
       </div>
-    </>
+    </header>
   );
 }

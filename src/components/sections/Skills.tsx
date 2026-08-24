@@ -54,18 +54,18 @@ const skillGroups = [
     ],
   },
   {
-    number: "05",
-    title: "DIGITAL",
-    description:
-      "Digital skills developed through research, online work, and technology-focused projects.",
-    skills: [
-      "SEO",
-      "Digital Research",
-      "Web Technologies",
-      "Content",
-      "Online Tools",
-    ],
-  },
+  number: "05",
+  title: "DIGITAL",
+  description:
+    "Digital capabilities developed through research, online work, content, and hands-on technology projects.",
+  skills: [
+    "Digital Research",
+    "Content",
+    "Online Tools",
+    "Web Development",
+    "AI-Assisted Work",
+  ],
+},
 ];
 
 export default function Skills() {

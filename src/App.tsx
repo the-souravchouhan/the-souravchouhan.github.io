@@ -1,10 +1,20 @@
+import Contact from "./components/sections/Contact";
+import Resume from "./components/sections/Resume";
+import Gallery from "./components/sections/Gallery";
+import Achievements from "./components/sections/Achievements";
+import Work from "./components/sections/Work";
 import Skills from "./components/sections/Skills";
 import Experience from "./components/sections/Experience";
 import Journey from "./components/sections/Journey";
 import About from "./components/sections/About";
 import Navigation from "./components/layout/Navigation";
 import SectionIndicator from "./components/layout/SectionIndicator";
-import { useEffect, useMemo, useRef } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Line, PerspectiveCamera } from "@react-three/drei";
 import { gsap } from "gsap";
@@ -13,6 +23,33 @@ import * as THREE from "three";
 import "./styles/globals.css";
 
 type NodePosition = [number, number, number];
+
+function usePrefersReducedMotion() {
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const handleChange = () => {
+      setReducedMotion(mediaQuery.matches);
+    };
+
+    setReducedMotion(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+
+  return reducedMotion;
+}
 
 const NODE_POSITIONS: NodePosition[] = [
   [-2.1, 1.1, -0.4],
@@ -25,8 +62,12 @@ const NODE_POSITIONS: NodePosition[] = [
 
 function KnowledgeCore() {
   const meshRef = useRef<THREE.Mesh>(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   useFrame((state, delta) => {
+  
+    if (reducedMotion) return;
+
     if (!meshRef.current) return;
 
     meshRef.current.rotation.x += delta * 0.045;
@@ -59,9 +100,13 @@ function KnowledgeCore() {
 
 function KnowledgeNodes() {
   const groupRef = useRef<THREE.Group>(null);
+  const reducedMotion = 
+usePrefersReducedMotion();
 
   useFrame((state) => {
-    if (!groupRef.current) return;
+  if (reducedMotion) return;
+
+  if (!groupRef.current) return;
 
     const targetX = state.pointer.y * 0.06;
     const targetY = state.pointer.x * 0.08;
@@ -127,9 +172,14 @@ function KnowledgeNodes() {
 
 function ParticleField() {
   const pointsRef = useRef<THREE.Points>(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   const positions = useMemo(() => {
-    const count = 420;
+    const isMobile =
+     typeof window !== "undefined" &&
+     window.matchMedia("(max-width: 768px)").matches;
+
+    const count = isMobile ? 160 : 420;
     const data = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
@@ -142,17 +192,23 @@ function ParticleField() {
   }, []);
 
   useFrame((state) => {
-    if (!pointsRef.current) return;
+  if (reducedMotion) return;
 
-    pointsRef.current.rotation.y =
-      state.clock.elapsedTime * 0.008;
+  if (!pointsRef.current) return;
 
-    pointsRef.current.rotation.x =
-      state.pointer.y * 0.025;
+  pointsRef.current.rotation.y =
+    state.clock.elapsedTime * 0.006;
 
-    pointsRef.current.rotation.z =
-      state.pointer.x * 0.02;
-  });
+  pointsRef.current.rotation.x +=
+    (state.pointer.y * 0.02 -
+      pointsRef.current.rotation.x) *
+    0.02;
+
+  pointsRef.current.rotation.z +=
+    (state.pointer.x * 0.015 -
+      pointsRef.current.rotation.z) *
+    0.02;
+});
 
   return (
     <points ref={pointsRef}>
@@ -200,6 +256,29 @@ function KnowledgeField() {
 }
 
 function HeroScene() {
+  const [pageVisible, setPageVisible] = useState(
+  document.visibilityState === "visible"
+);
+
+useEffect(() => {
+  const handleVisibilityChange = () => {
+    setPageVisible(
+      document.visibilityState === "visible"
+    );
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibilityChange
+  );
+
+  return () => {
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+  };
+}, []);
   return (
     <Canvas
       dpr={[1, 1.5]}
@@ -207,7 +286,7 @@ function HeroScene() {
         antialias: true,
         powerPreference: "high-performance",
       }}
-      frameloop="always"
+      frameloop={pageVisible ? "always" : "never"}
     >
       <PerspectiveCamera
         makeDefault
@@ -247,11 +326,14 @@ function App() {
     });
 
     const raf = (time: number) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
+     if (!document.hidden) {
+       lenis.raf(time);
+     }
 
-    requestAnimationFrame(raf);
+     requestAnimationFrame(raf);
+   };
+
+   requestAnimationFrame(raf);
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -377,45 +459,15 @@ function App() {
 
         <Skills />
 
-        <section
-          id="work"
-          className="placeholder-section"
-        >
-          <span>05</span>
-          <h2>WORK</h2>
-        </section>
+        <Work />
 
-        <section
-          id="achievements"
-          className="placeholder-section"
-        >
-          <span>06</span>
-          <h2>ACHIEVEMENTS</h2>
-        </section>
+        <Achievements />
 
-        <section
-          id="gallery"
-          className="placeholder-section"
-        >
-        <span>07</span>
-          <h2>GALLERY</h2>
-        </section>
+        <Gallery />
 
-        <section
-          id="resume"
-          className="placeholder-section"
-        >
-          <span>08</span>
-          <h2>RESUME</h2>
-        </section>
+        <Resume />
 
-        <section
-          id="contact"
-          className="placeholder-section"
-        >
-          <span>09</span>
-          <h2>CONTACT</h2>
-        </section>
+        <Contact />
       </main>
     </div>
   );
