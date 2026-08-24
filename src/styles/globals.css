@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap");
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --text: #f3f0e8;
+  --muted: #989898;
+  --accent: #d9a441;
+  --border: rgba(243, 240, 232, 0.12);
+
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site {
+  position: relative;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+.navigation {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+
+  pointer-events: none;
+}
+
+.navigation > * {
+  pointer-events: auto;
+}
+
+.brand {
+  font-family: "DM Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+
+  transition:
+    color 300ms ease,
+    transform 300ms ease;
+}
+
+.brand:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.navigation nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.navigation nav a {
+  position: relative;
+  color: rgba(243, 240, 232, 0.72);
+  transition: color 300ms ease;
+}
+
+.navigation nav a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--accent);
+
+  transition: width 300ms ease;
+}
+
+.navigation nav a:hover {
+  color: var(--text);
+}
+
+.navigation nav a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+
+  display: flex;
+  align-items: center;
+
+  padding:
+    7rem
+    clamp(1.25rem, 7vw, 7rem)
+    4rem;
+
+  isolation: isolate;
+}
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      circle at 70% 50%,
+      rgba(217, 164, 65, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.95) 0%,
+      rgba(8, 8, 8, 0.55) 42%,
+      rgba(8, 8, 8, 0.15) 100%
+    );
+
+  pointer-events: none;
+}
+
+.hero-scene {
+  position: absolute;
+  z-index: -2;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  width: min(760px, 70vw);
+}
+
+.eyebrow {
+  margin: 0 0 1.5rem;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(4.5rem, 11vw, 11rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+}
+
+.hero h1 span {
+  color: rgba(243, 240, 232, 0.92);
+}
+
+.descriptor {
+  margin: 2.2rem 0 2.5rem;
+
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  color: var(--muted);
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+
+  padding: 0.9rem 1.1rem;
+
+  border: 1px solid var(--border);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+
+  transition:
+    background 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease;
+}
+
+.hero-button span:last-child {
+  color: var(--accent);
+  transition: transform 300ms ease;
+}
+
+.hero-button:hover {
+  border-color: rgba(217, 164, 65, 0.45);
+  background: rgba(217, 164, 65, 0.05);
+  transform: translateY(-3px);
+}
+
+.hero-button:hover span:last-child {
+  transform: translate(3px, 3px);
+}
+
+.hero-footer {
+  position: absolute;
+
+  left: clamp(1.25rem, 7vw, 7rem);
+  right: clamp(1.25rem, 7vw, 7rem);
+  bottom: 2rem;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(243, 240, 232, 0.42);
+}
+
+.placeholder-section {
+  min-height: 100vh;
+
+  padding: 10rem clamp(1.25rem, 7vw, 7rem);
+
+  background: var(--surface);
+
+  border-top: 1px solid var(--border);
+}
+
+.placeholder-section span {
+  font-family: "DM Mono", monospace;
+  color: var(--accent);
+}
+
+.placeholder-section h2 {
+  margin: 1rem 0;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(4rem, 9vw, 9rem);
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+@media (max-width: 768px) {
+  .navigation {
+    height: 72px;
+  }
+
+  .navigation nav {
+    display: none;
+  }
+
+  .hero {
+    padding:
+      6rem
+      1.25rem
+      4rem;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 19vw, 7rem);
+  }
+
+  .hero::after {
+    background:
+      radial-gradient(
+        circle at 70% 48%,
+        rgba(217, 164, 65, 0.08),
+        transparent 35%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(8, 8, 8, 0.78),
+        rgba(8, 8, 8, 0.38)
+      );
+  }
+
+  .hero-footer {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .placeholder-section {
+    padding:
+      7rem
+      1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
