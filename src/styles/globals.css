@@ -4128,24 +4128,17 @@ svg {
 
 .resume-open {
   position: absolute;
-
+  z-index: 10;
+  pointer-events: auto;
   right: 2rem;
   bottom: 2rem;
-
   display: inline-flex;
-
   align-items: center;
-
   gap: 0.8rem;
-
   font-family: "DM Mono", monospace;
-
   font-size: 0.5rem;
-
   letter-spacing: 0.1em;
-
   color: var(--text);
-
   transition:
     color 250ms ease,
     gap 250ms ease;

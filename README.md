@@ -139,7 +139,10 @@ sourav-portfolio/
 ├── vite.config.ts
 └── README.md
 
+---
+
 ## Gallery
+
 The portfolio gallery documents different parts of my journey.
 
 01 · The Mountains
@@ -153,6 +156,9 @@ Friends, relationships, and moments outside professional work.
 
 04 · Places That Stay
 Places and experiences that became part of the journey.
+
+---
+
 
 ## Resume
 
@@ -172,6 +178,8 @@ Install dependencies:
 
 Start the development server:
   npm run dev
+
+---
 
 ## Build
 
@@ -197,52 +205,70 @@ Deploy the production build:
 The live portfolio is available at:
 https://the-souravchouhan.github.io/sourav-portfolio/⁠�
 
+---
+
 ## Design & Experience
 
 The portfolio was designed around a simple idea:
-A portfolio should show more than a résumé.
+
+> A portfolio should show more than a résumé.
+
 The website combines professional information with visual storytelling.
 
 The experience includes:
-• Interactive 3D elements
-• Smooth scrolling
-• Section-based navigation
-• Responsive design
-• Mobile-friendly layouts
-• Animated content reveals
-• Interactive skills and work sections
-• Personal gallery
-• Accessible reduced-motion behavior
-• Adaptive 3D rendering
-• Philosophy
-• Learn by doing.
-• Understand by questioning.
-• Improve by building.
+
+- Interactive 3D elements
+- Smooth scrolling
+- Section-based navigation
+- Responsive design
+- Mobile-friendly layouts
+- Animated content reveals
+- Interactive skills and work sections
+- Personal gallery
+- Accessible reduced-motion behavior
+- Adaptive 3D rendering
+
+---
+
+## Philosophy
+
+> Learn by doing.  
+> Understand by questioning.  
+> Improve by building.
 
 My journey has never been limited to one field.
-Commerce introduced me to business and accounting.
-Teaching taught me how to communicate ideas.
-Professional experience taught me responsibility and accuracy.
+
+Commerce introduced me to business and accounting.  
+Teaching taught me how to communicate ideas.  
+Professional experience taught me responsibility and accuracy.  
 Technology continues to give me new ways to learn and create.
+
 This portfolio is a reflection of that journey.
+
+---
 
 ## Connect
 
 If you would like to discuss education, technology, research, collaboration, or a project, feel free to connect with me.
 
-Email:
-souravchouhan.in@gmail.com
+**GitHub:**  
+https://github.com/the-souravchouhan
 
-GitHub:
-https://github.com/the-souravchouhan⁠�
+**Portfolio:**  
+https://the-souravchouhan.github.io/sourav-portfolio/
 
-Portfolio:
-https://the-souravchouhan.github.io/sourav-portfolio/⁠�
+---
 
 ## License
 
 This repository contains the personal portfolio of Sourav Chouhan.
+
 The code may be viewed for educational and reference purposes.
+
 Personal photographs, résumé content, and other original materials are not licensed for reuse.
-Built with curiosity, learning, and code.
+
+---
+
+### Built with curiosity, learning, and code.
+
 © Sourav Chouhan
