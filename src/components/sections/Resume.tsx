@@ -33,9 +33,8 @@ export default function Resume() {
 
             <div className="resume-actions">
               <a
-                href="/documents/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
+                href={`${import.meta.env.BASE_URL}documents/resume.pdf`}
+                target="_self"
                 className="resume-button primary"
               >
                 <span>VIEW RESUME</span>
@@ -43,7 +42,7 @@ export default function Resume() {
               </a>
 
               <a
-                href="/documents/resume.pdf"
+                href={`${import.meta.env.BASE_URL}documents/resume.pdf`}
                 download
                 className="resume-button"
               >

@@ -3,27 +3,27 @@ import { useState } from "react";
 const galleryItems = [
   {
     number: "01",
-    title: "MOMENTS",
-    category: "PERSONAL",
-    image: "/images/gallery-01.jpg",
+    title: "THE MOUNTAINS",
+    Category: "PERSONAL",
+    image: `${import.meta.env.BASE_URL}images/gallery/gallery-01.jpg`,
   },
   {
     number: "02",
-    title: "WORK",
+    title: "WORKING TOGETHER",
     category: "PROFESSIONAL",
-    image: "/images/gallery-02.jpg",
+    image: `${import.meta.env.BASE_URL}images/gallery/gallery-02.jpg`,
   },
   {
     number: "03",
-    title: "PEOPLE",
+    title: "PEOPLE AROUND ME",
     category: "LIFE",
-    image: "/images/gallery-03.jpg",
+    image: `${import.meta.env.BASE_URL}images/gallery/gallery-03.jpg`
   },
   {
     number: "04",
-    title: "PLACES",
+    title: "PLACES THAT STAYS",
     category: "JOURNEY",
-    image: "/images/gallery-04.jpg",
+    image: `${import.meta.env.BASE_URL}images/gallery/gallery-04.jpg`,
   },
 ];
 
