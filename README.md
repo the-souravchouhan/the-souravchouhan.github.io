@@ -2,27 +2,25 @@
 
 ### Educator · Technologist · Creator
 
-Welcome to my personal portfolio.
+**Welcome to my personal portfolio.**
 
-This website is a visual representation of my professional journey, education, skills, work, projects, experiences, and the moments that have shaped me.
+*This website is a visual representation of my professional journey, education, skills, work, projects, experiences, and the moments that have shaped me.*
 
 ---
 
 ## About Me
 
-I am an educator and technologist with an academic background in commerce, foreign trade, and finance.
+**I am an educator and technologist with an academic background in commerce, foreign trade, and finance.**
 
-My journey has included teaching, business operations, inventory verification, customer-facing work, research, and technology-focused projects.
-
+**My journey has included teaching, business operations, inventory verification, customer-facing work, research, and technology-focused projects.
 I enjoy learning how things work, understanding problems, working with information, and turning ideas into practical outcomes.
-
-This portfolio brings those experiences together in one place.
+This portfolio brings those experiences together in one place.**
 
 ---
 
 ## Portfolio
 
-The website includes:
+**The website includes:**
 
 - **About** — an introduction to my background and approach
 - **Journey** — important stages of my personal and professional development
@@ -109,7 +107,7 @@ The website includes an interactive 3D experience, responsive layouts, smooth sc
 
 ## Project Structure
 
-```text
+```Text
 sourav-portfolio/
 │
 ├── public/
@@ -138,9 +136,7 @@ sourav-portfolio/
 ├── tsconfig.json
 ├── vite.config.ts
 └── README.md
-
----
-
+```
 ## Gallery
 
 The portfolio gallery documents different parts of my journey.
@@ -168,42 +164,52 @@ Visitors can view the résumé online or download the PDF.
 ## Getting Started
 
 Clone the repository:
-  git clone https://github.com/the-souravchouhan/sourav-portfolio.git
+
+`git clone https://github.com/the-souravchouhan/sourav-portfolio.git`
 
 Move into the project:
-  cd sourav-portfolio
+
+`cd sourav-portfolio`
 
 Install dependencies:
-  npm install
+
+`npm install`
 
 Start the development server:
-  npm run dev
+
+`npm run dev`
 
 ---
 
 ## Build
 
 Create a production build:
-  npm run build
+
+  `npm run build`
 
 Preview the production build locally:
-  npm run preview
+
+  `npm run preview`
 
 Run the linter:
-  npm run lint
+
+  `npm run lint`
 
 ## Deployment
 
-The portfolio is deployed using GitHub Pages.
+**The portfolio is deployed using GitHub Pages.**
 
 Build the project:
-  npm run build
 
-Deploy the production build:
-  npm run deploy
+  `npm run build`
+
+*eploy the production build:
+
+  `npm run deploy`
 
 The live portfolio is available at:
-https://the-souravchouhan.github.io/sourav-portfolio/⁠�
+
+https://the-souravchouhan.github.io/sourav-portfolio/
 
 ---
 
@@ -252,7 +258,7 @@ This portfolio is a reflection of that journey.
 If you would like to discuss education, technology, research, collaboration, or a project, feel free to connect with me.
 
 **GitHub:**  
-https://github.com/the-souravchouhan
+https://github.com/the-souravchouhan/
 
 **Portfolio:**  
 https://the-souravchouhan.github.io/sourav-portfolio/
